@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+db/*.db
+tool-results/
+upload/
+download/
+.env
+.env.local
+*.log
+.zscripts/dev.pid
