@@ -1,0 +1,33 @@
+// VaayuMitra - Urban Air Quality Assistant
+// Prisma schema (SQLite)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id        String        @id @default(cuid())
+  name      String
+  cityId    String
+  persona   String?
+  language  String        @default("hi")
+  planJson  String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  chats     ChatMessage[]
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  sessionId String
+  profileId String?
+  profile   Profile? @relation(fields: [profileId], references: [id])
+  role      String
+  content   String
+  createdAt DateTime @default(now())
+}
