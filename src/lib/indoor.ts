@@ -1,0 +1,258 @@
+// Indoor air quality hacks for VayuPulse AI (challenge focus: indoor air quality).
+
+export type HackImpact = 'high' | 'medium' | 'low'
+
+export interface IndoorHack {
+  id: string
+  icon: string // lucide icon key
+  titleEn: string
+  titleHi: string
+  impact: HackImpact
+  stepsEn: string[]
+  stepsHi: string[]
+  scienceEn: string
+  scienceHi: string
+  sourceEn: string
+  sourceHi: string
+}
+
+export const INDOOR_HACKS: IndoorHack[] = [
+  {
+    id: 'hack-diy-box',
+    icon: 'Box',
+    titleEn: 'DIY box-fan purifier (Corsi-Rosenthal box)',
+    titleHi: 'DIY बॉक्स-फ़ैन प्योरिफ़ायर (Corsi-Rosenthal बॉक्स)',
+    impact: 'high',
+    stepsEn: [
+      'Buy one 20-inch box fan and four 20x20-inch MERV-13 furnace filters (about ₹2,500-4,500 total).',
+      "Tape two filters side-by-side to the fan's intake (back) face with duct tape - pleats facing the fan.",
+      'Tape one filter on each remaining open side so the four filters form a cube with the fan blowing clean air out.',
+      'Seal every edge and corner with duct tape - air should only enter through the filter pleats.',
+      'Place it in the bedroom you sleep in, run it on high for an hour, then on low overnight. It is loud on high - that is normal.',
+      'Replace filters when they turn visibly grey (typically every few weeks of smog season).',
+    ],
+    stepsHi: [
+      'एक 20-इंच बॉक्स फ़ैन और चार 20x20 इंच MERV-13 फ़र्नेस फ़िल्टर लाएँ (कुल लगभग ₹2,500-4,500)।',
+      'दो फ़िल्टर फ़ैन की पीठ (इनटेक) की ओर साथ-साथ रखकर डक्ट टेप से चिपकाएँ - पल्लियाँ फ़ैन की ओर हों।',
+      'बाक़ी दो तरफ़ भी एक-एक फ़िल्टर लगाएँ ताकि चारों फ़िल्टर मिलकर घन की शकल बनाएँ और फ़ैन साफ़ हवा बाहर झोंके।',
+      'हर किनारे और कोने को डक्ट टेप से सील कर दें - हवा सिर्फ़ फ़िल्टर की पल्लियों से अंदर आनी चाहिए।',
+      'जिस बेडरूम में सोते हैं वहाँ रखें, पहले एक घंटा हाई पर चलाएँ, फिर रात भर लो पर। हाई पर आवाज़ आती है - यह सामान्य है।',
+      'फ़िल्टर जब साफ़ दिखने लगें यानी स्लेटी हो जाएँ तो बदल दें (स्मॉग के मौसम में कुछ हफ़्तों में)।',
+    ],
+    scienceEn: 'NIOSH (CDC) 2023 study: do-it-yourself air cleaners cut aerosol exposure by up to 73%; US EPA finds a properly built box performs comparably to a small commercial air cleaner - at a fraction of the cost.',
+    scienceHi: 'NIOSH (CDC) 2023 अध्ययन: DIY एयर क्लीनर एरोसोल एक्सपोज़र 73% तक घटाते हैं; US EPA के अनुसार ठीक से बना बॉक्स एक छोटे कमर्शियल प्योरिफ़ायर जितना ही असर करता है - कीमत के एक अंश में।',
+    sourceEn: 'NIOSH/CDC 2023, US EPA',
+    sourceHi: 'NIOSH/CDC 2023, US EPA',
+  },
+  {
+    id: 'hack-hepa-sizing',
+    icon: 'Fan',
+    titleEn: 'HEPA purifier - sized correctly',
+    titleHi: 'HEPA प्योरिफ़ायर - सही साइज़ का',
+    impact: 'high',
+    stepsEn: [
+      "Measure the room's floor area in sq ft (length x width).",
+      'Required CADR = area x 2/3. Example: 150 sq ft bedroom needs a CADR of about 100 CFM.',
+      'Buy a HEPA purifier whose rated CADR is at or above that number - check the box or spec sheet.',
+      'Place it 30-60 cm off the floor, away from curtains and corners, pointing into the open room.',
+      'Run it on high when the room is at its worst, and continuously on low through the night.',
+    ],
+    stepsHi: [
+      'कमरे का फ़्लोर क्षेत्रफल वर्ग फ़ीट में नापें (लंबाई x चौड़ाई)।',
+      'ज़रूरी CADR = क्षेत्रफल x 2/3। जैसे: 150 वर्ग फ़ीट के बेडरूम के लिए CADR लगभग 100 CFM।',
+      'उस नंबर से ऊपर या बराबर CADR वाला HEPA प्योरिफ़ायर लें - बॉक्स या स्पेक शीट देखें।',
+      'फ़र्श से 30-60 सेमी ऊपर रखें, पर्दों और कोनों से दूर, कमरे में खुली ओर मुँह करके।',
+      'जब हवा सबसे ख़राब हो तो हाई पर चलाएँ, और रात भर लो पर चालू रखें।',
+    ],
+    scienceEn: 'A correctly sized HEPA purifier (CADR = 2/3 of room area, ~5 air changes per hour for 8-ft ceilings) typically cuts indoor PM2.5 by 40-60% in that room within an hour.',
+    scienceHi: 'सही साइज़ का HEPA प्योरिफ़ायर (CADR = कमरे का 2/3, 8 फ़ीट छत पर ~5 बार हवा बदलना) उस कमरे में एक घंटे में PM2.5 आम तौर पर 40-60% घटा देता है।',
+    sourceEn: 'AHAM rule of thumb, US EPA',
+    sourceHi: 'AHAM का नियम, US EPA',
+  },
+  {
+    id: 'hack-clean-room',
+    icon: 'DoorClosed',
+    titleEn: 'The "clean room" strategy for severe days',
+    titleHi: 'गंभीर दिनों के लिए "क्लीन रूम" रणनीति',
+    impact: 'high',
+    stepsEn: [
+      'Pick ONE bedroom - the one your most vulnerable family member sleeps in.',
+      'Seal window gaps with weather tape and roll a damp towel along the door bottom.',
+      'Move the purifier or DIY box fan into that room and run it continuously.',
+      'Keep the door closed all day; enter and exit quickly.',
+      'Sleep there as a family on the worst nights - clean air for 8 hours matters more than space.',
+    ],
+    stepsHi: [
+      'एक बेडरूम चुनें - जिसमें परिवार का सबसे ज़्यादा जोखिम वाला सदस्य सोता है।',
+      'खिड़कियों के गैप पर वेदर टेप लगाएँ और दरवाज़े के नीचे गीला तौलिया रख दें।',
+      'प्योरिफ़ायर या DIY बॉक्स उसी कमरे में ले जाकर लगातार चलाएँ।',
+      'दरवाज़ा पूरे दिन बंद रखें; अंदर-बाहर जल्दी से जाएँ।',
+      'सबसे बुरी रातों में परिवार साथ उसी कमरे में सोएँ - 8 घंटे की साफ़ हवा जगह से ज़्यादा मायने रखती है।',
+    ],
+    scienceEn: "Even at an outdoor AQI of 450, a sealed room with continuous filtration can hold indoor PM2.5 near a third of outdoor levels - one clean room can protect the whole family's sleep.",
+    scienceHi: 'बाहर AQI 450 पर भी, लगातार फ़िल्ट्रेशन वाला सील कमरा अंदर की PM2.5 को बाहर की लगभग एक-तिहाई पर रोक सकता है - एक क्लीन रूम पूरे परिवार की नींद बचा सकता है।',
+    sourceEn: 'US EPA indoor air guidance',
+    sourceHi: 'US EPA इनडोर एयर गाइडेंस',
+  },
+  {
+    id: 'hack-kitchen',
+    icon: 'CookingPot',
+    titleEn: 'Kitchen exhaust - always, and 10 minutes after',
+    titleHi: 'रसोई का एग्ज़ॉस्ट - हमेशा, और बाद में 10 मिनट और',
+    impact: 'medium',
+    stepsEn: [
+      'Switch the exhaust fan or chimney ON before the first flame.',
+      'Use lids on pots - less steam, less oil mist, less indoor PM2.5.',
+      'Avoid deep-frying on days with no exhaust or closed windows.',
+      'Keep the fan running 10 minutes after cooking ends to clear the residue.',
+    ],
+    stepsHi: [
+      'चूल्हा जलने से पहले ही एग्ज़ॉस्ट फ़ैन या चिमनी चालू कर दें।',
+      'बर्तनों पर ढक्कन रखें - कम भाप, कम तेल की धुंध, कम अंदरूनी PM2.5।',
+      'बिना एग्ज़ॉस्ट वाले या खिड़की बंद वाले दिनों में डीप-फ़्राइ करने से बचें।',
+      'खाना बनने के बाद भी 10 मिनट फ़ैन चलाएँ ताकि बची हुई धुंध निकल जाए।',
+    ],
+    scienceEn: 'Cooking without exhaust can spike indoor PM2.5 several-fold above outdoor levels; a working exhaust plus lids is the single cheapest kitchen fix.',
+    scienceHi: 'बिना एग्ज़ॉस्ट के पकाने पर घर के अंदर PM2.5 बाहर से कई गुना चढ़ जाता है; चालू एग्ज़ॉस्ट और ढक्कन रसोई का सबसे सस्ता इलाज है।',
+    sourceEn: 'Indoor air research on cooking emissions',
+    sourceHi: 'कुकिंग उत्सर्जन पर इनडोर एयर शोध',
+  },
+  {
+    id: 'hack-seal',
+    icon: 'PanelsTopLeft',
+    titleEn: 'Weather-seal windows and doors',
+    titleHi: 'खिड़कियाँ और दरवाज़े वेदर-सील करें',
+    impact: 'medium',
+    stepsEn: [
+      'Stick foam or rubber weather tape along window frames where you can see daylight.',
+      'Roll a "door snake" (old cloth filled with sand or cloth strips) for the main door.',
+      'On the worst days, lay a damp towel along the door bottom while sleeping.',
+      'Check the balcony door seal first - it is usually the biggest leak.',
+    ],
+    stepsHi: [
+      'जहाँ खिड़की के फ़्रेम से रोशनी झाँकती दिखे, वहाँ फ़ोम या रबर वेदर टेप चिपकाएँ।',
+      'मुख्य दरवाज़े के लिए "डोर स्नेक" बनाएँ (पुराने कपड़े में रेत या कपड़े की पट्टियाँ भरकर)।',
+      'सबसे बुरे दिनों में सोते समय दरवाज़े के नीचे गीला तौलिया रख दें।',
+      'सबसे पहले बालकनी के दरवाज़े की सीलिंग जाँचें - सबसे बड़ा छेद आम तौर पर वहीं होता है।',
+    ],
+    scienceEn: 'Infiltration through gaps is how 70% of outdoor PM2.5 enters naturally-ventilated homes; sealing shifts a home toward the 35-40% of a sealed one.',
+    scienceHi: 'गैप से रिसना ही वह रास्ता है जिससे बाहर की 70% PM2.5 हवादार घरों में आती है; सीलिंग घर को सील घर वाले 35-40% की तरफ़ ले जाती है।',
+    sourceEn: 'University of Surrey Delhi infiltration study',
+    sourceHi: 'यूनिवर्सिटी ऑफ़ सरे की दिल्ली इन्फ़िल्ट्रेशन स्टडी',
+  },
+  {
+    id: 'hack-mop',
+    icon: 'Droplets',
+    titleEn: 'Wet-mop twice a day - never dry-sweep',
+    titleHi: 'दिन में दो बार गीला पोछा - सूखी झाड़ू कभी नहीं',
+    impact: 'medium',
+    stepsEn: [
+      'Replace brooming with a wet mop, morning and evening.',
+      'Damp-dust surfaces with a wet cloth instead of a dry duster.',
+      'Keep a doormat at the entry and make shoes-off-at-the-door a house rule.',
+      'Wash the mop head daily - a dirty mop spreads what it collects.',
+    ],
+    stepsHi: [
+      'झाड़ू की जगह गीला पोछा लगाएँ, सुबह और शाम।',
+      'सूखे कपड़े की जगह गीले कपड़े से सतहें पोंछें।',
+      'दरवाज़े पर डोरमैट रखें और घर में जूते उतारने का नियम बना लें।',
+      'पोछे का कपड़ा रोज़ धोएँ - गंदा पोछा जो उठाता है वही फैलाता है।',
+    ],
+    scienceEn: 'Damp methods roughly halve re-suspended dust compared with dry sweeping, which mostly lifts settled PM back into breathing air.',
+    scienceHi: 'गीला काम सूखी झाड़ू की तुलना में उड़ने वाली धूल लगभग आधी कर देता है - सूखी झाड़ू जमी कणों को वापस साँस की हवा में उठा देती है।',
+    sourceEn: 'Indoor dust resuspension research',
+    sourceHi: 'इनडोर धूल रीसस्पेंशन शोध',
+  },
+  {
+    id: 'hack-smoke',
+    icon: 'CigaretteOff',
+    titleEn: 'Zero indoor smoke on smog days',
+    titleHi: 'स्मॉग वाले दिनों में घर का कोई धुआँ नहीं',
+    impact: 'medium',
+    stepsEn: [
+      'Pause incense sticks, dhoop, candles and mosquito coils on bad-air days.',
+      'Use mosquito nets and repellent cream instead of coils or mats.',
+      "Skip smoking indoors entirely - it compounds smog's effect on children.",
+      'Light diyas only near an exhaust or window during festivals on red days.',
+    ],
+    stepsHi: [
+      'बुरी हवा वाले दिनों में अगरबत्ती, धूप, मोमबत्ती और मच्छर कॉइल बंद रखें।',
+      'कॉइल या मैट की जगह मच्छरदानी और क्रीम इस्तेमाल करें।',
+      'घर के अंदर धूम्रपान पूरी तरह बंद - यह धुंध के बच्चों पर असर को और बढ़ाता है।',
+      'लाल दिनों में त्योहार की दीयाएँ सिर्फ़ एग्ज़ॉस्ट या खुली खिड़की के पास जलाएँ।',
+    ],
+    scienceEn: 'One incense stick emits smoke particles comparable to cigarettes; on sealed smog days that load simply accumulates indoors.',
+    scienceHi: 'एक अगरबत्ती सिगरेट जितने कण छोड़ती है; सील बंद स्मॉग के दिन वह भार अंदर ही जमा होता जाता है।',
+    sourceEn: 'Indoor combustion aerosol studies',
+    sourceHi: 'इनडोर कंबस्चन एरोसोल अध्ययन',
+  },
+  {
+    id: 'hack-ac',
+    icon: 'Snowflake',
+    titleEn: 'AC on recirculate, with a clean filter',
+    titleHi: 'AC रीसर्कुलेट मोड में, फ़िल्टर साफ़ करके',
+    impact: 'medium',
+    stepsEn: [
+      "On smog days, set the AC's fresh-air intake to OFF / recirculate.",
+      'Clean or replace the AC filter before winter - a clogged filter filters nothing.',
+      'Run the fan mode alone for air circulation when cooling is not needed.',
+      'Remember: AC filters dust, not gases - for PM it helps; for smells, seal the gaps.',
+    ],
+    stepsHi: [
+      'धुंध वाले दिनों में AC की फ़्रेश-एयर इनटेक बंद / रीसर्कुलेट पर रखें।',
+      'सर्दी से पहले AC का फ़िल्टर साफ़ या बदलें - जाम फ़िल्टर कुछ भी नहीं रोकता।',
+      'ठंडक की ज़रूरत न हो तो सिर्फ़ फ़ैन मोड चलाकर हवा घुमाते रखें।',
+      'याद रखें: AC धूल रोकता है, गैसें नहीं - PM के लिए फ़ायदेमंद, बदबू के लिए गैप सील करें।',
+    ],
+    scienceEn: 'Recirculate with a clean filter cuts in-cabin and in-room PM by more than half versus pulling outside air; a dirty filter is worse than none, because it re-emits dust.',
+    scienceHi: 'साफ़ फ़िल्टर के साथ रीसर्कुलेट बाहर की हवा खींचने की तुलना में कमरे की PM आधे से भी कम कर देता है; गंदा फ़िल्टर उससे भी बुरा है क्योंकि वह धूल वापस छोड़ता है।',
+    sourceEn: 'ASHRAE filtration guidance',
+    sourceHi: 'ASHRAE फ़िल्ट्रेशन गाइडेंस',
+  },
+  {
+    id: 'hack-plants',
+    icon: 'Leaf',
+    titleEn: 'Plants: the honest reality check',
+    titleHi: 'पौधे: सच्ची स्थिति क्या है',
+    impact: 'low',
+    stepsEn: [
+      'Keep plants for mood, food and dust settling - not for air cleaning.',
+      'Do not count a few pots as your PM2.5 defence.',
+      'If you like green, add a green hedge on the balcony as a coarse dust barrier.',
+      'Invest the money you would spend on "air-purifying plants" in a filter instead.',
+    ],
+    stepsHi: [
+      'पौधों को मूड, खाने और मोटी धूल बैठने के लिए रखें - हवा साफ़ करने के लिए नहीं।',
+      'कुछ गमलों को PM2.5 से बचाव न मानें।',
+      'हरियाली पसंद है तो बालकनी पर हरी झाड़ी लगाएँ - वह मोटी धूल की बाड़ बनती है।',
+      '"एयर-प्यूरीफ़ाइंग प्लांट" पर ख़र्च होने वाला पैसा फ़िल्टर पर लगाएँ - वही असर करता है।',
+    ],
+    scienceEn: 'You would need a dense indoor forest to match one small HEPA purifier; at realistic scale plants make a negligible difference to PM2.5. Filtration and sealing are what work - this honesty is why you can trust the rest of this app.',
+    scienceHi: 'एक छोटे HEPA प्योरिफ़ायर के बराबर असर के लिए घर भर का घना जंगल चाहिए; असली स्तर पर पौधों से PM2.5 पर फ़र्क़ न के बराबर होता है। असर फ़िल्ट्रेशन और सीलिंग से ही आता है - यही सच बाक़ी ऐप पर भरोसा बनाता है।',
+    sourceEn: 'US EPA review of houseplants and indoor air',
+    sourceHi: 'घरेलू पौधों और इनडोर एयर पर US EPA समीक्षा',
+  },
+  {
+    id: 'hack-monitor',
+    icon: 'Gauge',
+    titleEn: 'Track your indoor air - cheaply',
+    titleHi: 'घर की हवा पर नज़र - सस्ते में',
+    impact: 'low',
+    stepsEn: [
+      'Cheapest "sensor": the lamp test. In the evening, look toward a lamp or bright window from about 3 metres.',
+      'Visible haze around the light means very poor indoor air - act on sealing and filtration.',
+      'Better: a low-cost PM2.5 monitor (from about ₹2,000-6,000) tells you if your purifier actually works.',
+      'Test it: close the room, run the purifier 1 hour, and watch the number fall.',
+    ],
+    stepsHi: [
+      'सबसे सस्ता "सेंसर": लैंप टेस्ट। शाम को लगभग 3 मीटर दूर से लैंप या चमकती खिड़की की ओर देखें।',
+      'रोशनी के चारों ओर धुंध दिखे यानी घर के अंदर की हवा बहुत ख़राब - सीलिंग और फ़िल्ट्रेशन पर काम करें।',
+      'बेहतर: कोई सस्ता PM2.5 मॉनिटर (लगभग ₹2,000-6,000 से) बताता है कि प्योरिफ़ायर सच में चल रहा है या नहीं।',
+      'जाँचें: कमरा बंद करें, प्योरिफ़ायर 1 घंटा चलाएँ, और गिरता नंबर देखें।',
+    ],
+    scienceEn: 'If you can see haze around a light source, particle levels are already far above healthy - a cheap monitor turns guesswork into a before/after number for every hack above.',
+    scienceHi: 'अगर रोशनी के चारों ओर धुंध दिखती है तो कणों का स्तर सेहतमंद से कहीं ऊपर पहुँच चुका है - सस्ता मॉनिटर अंदाज़े को हर उपाय के पहले/बाद के नंबर में बदल देता है।',
+    sourceEn: 'Community low-cost sensor guidance',
+    sourceHi: 'कम लागत वाले सेंसरों पर कम्युनिटी गाइडेंस',
+  },
+]
