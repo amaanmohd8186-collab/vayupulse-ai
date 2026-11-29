@@ -34,10 +34,23 @@ interface OpenMeteoAirResponse {
 
 export async function GET(request: Request) {
   const url = new URL(request.url)
-  const lat = Number(url.searchParams.get('lat'))
-  const lon = Number(url.searchParams.get('lon'))
+  // NB: Number(null) === 0, so a *missing* param would silently pass the finite
+  // check and query the middle of the ocean. Require non-empty strings first.
+  const latRaw = url.searchParams.get('lat')
+  const lonRaw = url.searchParams.get('lon')
+  const lat = Number(latRaw)
+  const lon = Number(lonRaw)
   const days = Math.min(60, Math.max(7, Number(url.searchParams.get('days')) || 60))
-  if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
+  if (
+    latRaw === null ||
+    latRaw.trim() === '' ||
+    lonRaw === null ||
+    lonRaw.trim() === '' ||
+    !Number.isFinite(lat) ||
+    !Number.isFinite(lon) ||
+    Math.abs(lat) > 90 ||
+    Math.abs(lon) > 180
+  ) {
     return NextResponse.json({ error: 'Valid lat and lon query parameters are required' }, { status: 400 })
   }
 

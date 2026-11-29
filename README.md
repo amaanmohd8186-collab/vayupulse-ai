@@ -51,6 +51,33 @@ bun run build
 bun run start
 ```
 
+## ✅ Testing
+
+The project ships a full [Vitest](https://vitest.dev) suite — **145 tests across
+13 files** covering unit, integration and component tests:
+
+```bash
+bun run test:run        # run everything once (CI mode)
+bun run test            # watch mode
+bun run test:coverage   # coverage report (v8 provider)
+```
+
+What is covered:
+
+| Area | File(s) | Highlights |
+| --- | --- | --- |
+| CPCB AQI engine | `src/lib/__tests__/aqi.test.ts` | breakpoint interpolation, category boundaries 0–500, GRAP stages, ventilation-window finder |
+| Impact Lab maths | `src/lib/__tests__/impact.test.ts` | commute dose, CADR sizing, exposure budget, biggest-lever ranking |
+| Routines & content | `src/lib/__tests__/routines.test.ts`, `data-integrity.test.ts` | AQI-thresholded actions, bilingual data parity across every library |
+| Cities & i18n | `src/lib/__tests__/cities.test.ts`, `i18n.test.ts` | nearest-city lookup, hi/en dictionary parity, template formatter |
+| Map projection | `src/lib/__tests__/india-map.test.ts` | lon/lat → SVG projection, SVG path building, state name fixes |
+| App state | `src/store/__tests__/use-app.test.ts` | language/city/persist logic, 4-city compare cap, custom pin resolution |
+| API routes | `src/app/api/{aqi,chat}/__tests__/route.test.ts` | input validation (400), CO unit conversion, upstream failures (502/500), response shape, 10-min cache, AI chat prompt injection, DB history |
+| UI components | `src/components/__tests__/*.test.tsx` | Button/Badge/Card/Label primitives (jsdom) and the 3D AQI gauge, ring badge & CPCB legend |
+
+The complete quality gate — lint, the full test suite and a production build —
+runs with `bun run lint && bun run test:run && bun run build`.
+
 ## 🗺 Map data
 
 `public/india-states.geojson` + `public/india-districts-{1,2,3}.geojson`

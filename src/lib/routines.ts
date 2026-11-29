@@ -166,7 +166,7 @@ export const PERSONAS: Persona[] = [
             en: 'Damp-wipe toys and the floor where kids crawl',
             hi: 'जहाँ बच्चे रेंगते हैं वहाँ खिलौने और फ़र्श गीले कपड़े से पोंछें',
             whyEn: 'Damp wiping halves re-suspended dust compared with dry sweeping.',
-            whyHi: 'सूखी झाड़ू की तुलना में गीला पोछा उड़ने वाली धूल लगभग आधी कर देता है।',
+            whyHi: 'सूखी झाड़ू की तुलना में गीला पोंछा उड़ने वाली धूल लगभग आधी कर देता है।',
             minAqi: 301,
           },
           {
