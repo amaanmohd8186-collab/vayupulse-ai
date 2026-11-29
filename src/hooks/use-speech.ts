@@ -17,7 +17,7 @@ function chunkText(text: string, max = 180): string[] {
   const clean = text.replace(/\s+/g, ' ').trim()
   if (!clean) return []
   // Split on Hindi + Latin sentence ends, keeping the punctuation.
-  const sentences = clean.split(/(?<=[\u0964.!??\n])\s+/)
+  const sentences = clean.split(/(?<=[।.!?\n])\s+/)
   const chunks: string[] = []
   let current = ''
   for (const s of sentences) {
