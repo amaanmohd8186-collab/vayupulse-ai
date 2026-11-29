@@ -1,0 +1,42 @@
+name: Import source snapshot
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-source.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download snapshot
+        env:
+          SHA: '0fccdc51e2f4ec113f09343bf60be2aaf2909d3f96242fb87338ff16d85acd92'
+        run: |
+          set -e
+          curl -fL --retry 5 --retry-delay 5 --max-time 300 -o /tmp/payload.tar.gz "https://tmpfiles.org/dl/1795925833.737342c273a410f7/wPAV3N95LytS/vayupulse-ai-src.tar.gz"
+          echo "$SHA  /tmp/payload.tar.gz" | sha256sum -c -
+
+      - name: Extract and copy
+        run: |
+          tar -xzf /tmp/payload.tar.gz -C /tmp
+          rsync -a /tmp/vayupulse-ai/ ./
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git add -f next-env.d.ts .env.example 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Import full VayuPulse AI source snapshot (125 files: components, geojson, lockfile)"
+            git push
+          fi
