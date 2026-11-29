@@ -25,8 +25,8 @@ jobs:
       - name: One-time bootstrap import of full source snapshot
         run: |
           set -euo pipefail
-          URL="https://tmpfiles.org/dl/1795944541.55f93833e69b9549/w6AC3iCe7t4s/vayupulse-ai-src2.tar.gz"
-          SHA256="fddb8529df865f6c465861456a6ecdd9dca84dcd9c33945fd44b99728a8022e6"
+          URL="https://pomf2.lain.la/f/743iif4s.tar.gz"
+          SHA256="819d87883ebf4e7665c82e4a7960506c73827739febc951540c82cd3036e4d18"
           if curl -fsSL --max-time 120 "$URL" -o /tmp/snapshot.tar.gz; then
             echo "$SHA256  /tmp/snapshot.tar.gz" | sha256sum -c -
             mkdir -p /tmp/snapshot
