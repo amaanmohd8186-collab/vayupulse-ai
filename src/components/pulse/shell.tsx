@@ -22,6 +22,7 @@ import { CITIES } from '@/lib/cities'
 import type { UiText } from '@/lib/ui-text'
 import { cn } from '@/lib/utils'
 import { LiveBadge } from './fx'
+
 export type TabKey = 'home' | 'forecast' | 'health' | 'city' | 'tools'
 
 /* ------------------------------------------------------------------ */
