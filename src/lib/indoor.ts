@@ -25,7 +25,7 @@ export const INDOOR_HACKS: IndoorHack[] = [
     impact: 'high',
     stepsEn: [
       'Buy one 20-inch box fan and four 20x20-inch MERV-13 furnace filters (about ₹2,500-4,500 total).',
-      "Tape two filters side-by-side to the fan's intake (back) face with duct tape - pleats facing the fan.",
+      'Tape two filters side-by-side to the fan\'s intake (back) face with duct tape - pleats facing the fan.',
       'Tape one filter on each remaining open side so the four filters form a cube with the fan blowing clean air out.',
       'Seal every edge and corner with duct tape - air should only enter through the filter pleats.',
       'Place it in the bedroom you sleep in, run it on high for an hour, then on low overnight. It is loud on high - that is normal.',
@@ -51,7 +51,7 @@ export const INDOOR_HACKS: IndoorHack[] = [
     titleHi: 'HEPA प्योरिफ़ायर - सही साइज़ का',
     impact: 'high',
     stepsEn: [
-      "Measure the room's floor area in sq ft (length x width).",
+      'Measure the room\'s floor area in sq ft (length x width).',
       'Required CADR = area x 2/3. Example: 150 sq ft bedroom needs a CADR of about 100 CFM.',
       'Buy a HEPA purifier whose rated CADR is at or above that number - check the box or spec sheet.',
       'Place it 30-60 cm off the floor, away from curtains and corners, pointing into the open room.',
@@ -89,7 +89,7 @@ export const INDOOR_HACKS: IndoorHack[] = [
       'दरवाज़ा पूरे दिन बंद रखें; अंदर-बाहर जल्दी से जाएँ।',
       'सबसे बुरी रातों में परिवार साथ उसी कमरे में सोएँ - 8 घंटे की साफ़ हवा जगह से ज़्यादा मायने रखती है।',
     ],
-    scienceEn: "Even at an outdoor AQI of 450, a sealed room with continuous filtration can hold indoor PM2.5 near a third of outdoor levels - one clean room can protect the whole family's sleep.",
+    scienceEn: 'Even at an outdoor AQI of 450, a sealed room with continuous filtration can hold indoor PM2.5 near a third of outdoor levels - one clean room can protect the whole family\'s sleep.',
     scienceHi: 'बाहर AQI 450 पर भी, लगातार फ़िल्ट्रेशन वाला सील कमरा अंदर की PM2.5 को बाहर की लगभग एक-तिहाई पर रोक सकता है - एक क्लीन रूम पूरे परिवार की नींद बचा सकता है।',
     sourceEn: 'US EPA indoor air guidance',
     sourceHi: 'US EPA इनडोर एयर गाइडेंस',
@@ -172,7 +172,7 @@ export const INDOOR_HACKS: IndoorHack[] = [
     stepsEn: [
       'Pause incense sticks, dhoop, candles and mosquito coils on bad-air days.',
       'Use mosquito nets and repellent cream instead of coils or mats.',
-      "Skip smoking indoors entirely - it compounds smog's effect on children.",
+      'Skip smoking indoors entirely - it compounds smog\'s effect on children.',
       'Light diyas only near an exhaust or window during festivals on red days.',
     ],
     stepsHi: [
@@ -193,7 +193,7 @@ export const INDOOR_HACKS: IndoorHack[] = [
     titleHi: 'AC रीसर्कुलेट मोड में, फ़िल्टर साफ़ करके',
     impact: 'medium',
     stepsEn: [
-      "On smog days, set the AC's fresh-air intake to OFF / recirculate.",
+      'On smog days, set the AC\'s fresh-air intake to OFF / recirculate.',
       'Clean or replace the AC filter before winter - a clogged filter filters nothing.',
       'Run the fan mode alone for air circulation when cooling is not needed.',
       'Remember: AC filters dust, not gases - for PM it helps; for smells, seal the gaps.',
