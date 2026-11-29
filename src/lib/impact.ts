@@ -104,7 +104,7 @@ export const MASK_FIT_TIPS: { en: string; hi: string }[] = [
     hi: 'N95 गीला या क्षतिग्रस्त होने पर बदलें; सूखा रखने पर एक लगभग 8-10 बार चलता है',
   },
   {
-    en: "Children need properly sized kids' N95 masks, not folded adult ones",
+    en: 'Children need properly sized kids\' N95 masks, not folded adult ones',
     hi: 'बच्चों के लिए बच्चों के साइज़ का N95 लें, बड़ों वाला मोड़कर नहीं',
   },
 ]

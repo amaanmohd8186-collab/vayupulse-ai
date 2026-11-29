@@ -142,7 +142,7 @@ export const COMMUNITY_PLAYBOOK: PlaybookCard[] = [
     titleHi: 'खुले में जलाने की शिकायत करें',
     descEn: 'See leaves, trash or tyre fires? Photograph and report on your civic app or helpline.',
     descHi: 'पत्ते, कचरा या टायर जलते दिखे? फ़ोटो खींचकर नगर निगम ऐप या हेल्पलाइन पर शिकायत करें।',
-    noteEn: "One burning pile can push a whole lane's air into the Severe zone.",
+    noteEn: 'One burning pile can push a whole lane\'s air into the Severe zone.',
     noteHi: 'जलता एक ढेर पूरी गली की हवा गंभीर स्तर तक धकेल सकता है।',
   },
   {
@@ -192,7 +192,7 @@ export const COMMUNITY_PLAYBOOK: PlaybookCard[] = [
     titleHi: 'हरी झाड़ी + धूल पर पानी',
     descEn: 'Plant a hedge along the boundary wall as a dust barrier; water dusty stretches on holidays.',
     descHi: 'बाउंड्री दीवार पर हरी झाड़ी लगाएँ जो धूल की बाड़ बने; छुट्टियों में धूल भरी जगहों पर पानी डालें।',
-    noteEn: "Hedges trap coarse dust; wet ground does not blow into anyone's lungs.",
+    noteEn: 'Hedges trap coarse dust; wet ground does not blow into anyone\'s lungs.',
     noteHi: 'झाड़ियाँ मोटी धूल रोकती हैं; गीली ज़मीन किसी के फेफड़ों तक नहीं उड़ती।',
   },
 ]
